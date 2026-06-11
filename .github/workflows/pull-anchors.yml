@@ -1,0 +1,44 @@
+# Pulls the latest signed anchors from Indelible's public API and commits
+# any changes. Publication deliberately happens FROM GitHub's side: no
+# credential on the ledger's infrastructure can write to this repository,
+# so a database-side attacker cannot rewrite published anchors. The git
+# history is the append-only record.
+name: Pull anchors
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest signed anchors
+        run: |
+          curl -fsS "https://indelible-eta.vercel.app/api/anchors" -o /tmp/anchors.json
+          count=$(jq '.anchors | length' /tmp/anchors.json)
+          echo "fetched $count signed anchor(s)"
+          jq -c '.anchors[]' /tmp/anchors.json | while read -r anchor; do
+            stream_id=$(echo "$anchor" | jq -r .stream_id)
+            through_seq=$(echo "$anchor" | jq -r .through_seq)
+            mkdir -p "anchors/$stream_id"
+            echo "$anchor" | jq . > "anchors/$stream_id/$through_seq.json"
+          done
+
+      - name: Commit if changed
+        run: |
+          git config user.name "indelible-anchor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A anchors
+          if git diff --cached --quiet; then
+            echo "no new anchors"
+          else
+            git commit -m "anchors: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
