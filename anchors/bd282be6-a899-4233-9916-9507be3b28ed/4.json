@@ -1,0 +1,13 @@
+{
+  "format": "indelible-anchor-v1",
+  "stream_id": "bd282be6-a899-4233-9916-9507be3b28ed",
+  "stream_name": "wadawd",
+  "through_seq": 4,
+  "merkle_root": "3e109fe6292fcdde1d67c114a7c9c6e287e3d94999443c510f6d2a39a668618b",
+  "created_at": "2026-06-29T22:42:50.235Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "1512c9caf5aa12df",
+    "sig": "FJwacm6Zy3T4upY3QxQVf3JgzOUnONNjbF0Jf9hHUdI5j2I7P5E8FNiJfpL4HKyUS1EPcCO4q2uMDRNetbZFCg=="
+  }
+}
