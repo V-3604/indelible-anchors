@@ -1,0 +1,13 @@
+{
+  "format": "indelible-anchor-v1",
+  "stream_id": "ff48eb96-36fe-4944-b475-42a683dc1dcd",
+  "stream_name": "payments-prod",
+  "through_seq": 8,
+  "merkle_root": "ceb843bb76b6265f82cb74f5c545db22b407be189190ce93e99b34498967a001",
+  "created_at": "2026-06-30T10:22:48.784Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "1512c9caf5aa12df",
+    "sig": "DYFdNr0Rz8Bpl83qx/7TPkQeHhMylXzjn4mN1tA1ZRHzLmHajjPaBzUXSJzIfImoHXHgXifdX1Z3WQRAdDPQAA=="
+  }
+}
