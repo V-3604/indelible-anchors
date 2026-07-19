@@ -1,0 +1,13 @@
+{
+  "format": "indelible-anchor-v1",
+  "stream_id": "0010c81c-8b4d-4ad2-b985-5df230e84ab8",
+  "stream_name": "access-control-hq",
+  "through_seq": 6,
+  "merkle_root": "4949c2b7cf250ddd6c1df60384afb7beac40acde0ae1182265852681b0ba6f90",
+  "created_at": "2026-07-19T17:32:16.871Z",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "1512c9caf5aa12df",
+    "sig": "/KdCPZQxYYFnNVnbnIfL9Cpv/1E1e6e6yzYnNj8M7KnjpH13sLJ2eLYx28x+fcfpzassJbk7gnkn6DGRdFSpBw=="
+  }
+}
